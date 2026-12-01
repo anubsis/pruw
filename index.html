@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f6">
+  <title>What your mind looks like ♡</title>
+  <script>
+    // EDIT YOUR PASSCODE HERE. This is a playful gate visible in the page source.
+    const PASSCODE = '6767';
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #50243d;
+      --muted: #775269;
+      --rose: #a52962;
+      --line: #f1bfd2;
+      --paper: #fffafc;
+      --serif: Georgia, 'Times New Roman', serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      color: var(--ink);
+      font: 1rem/1.55 'Trebuchet MS', system-ui, sans-serif;
+      background-color: #fff1f6;
+      background-image: radial-gradient(ellipse at 50% 40%, #fff9fbbb, transparent 75%),
+        repeating-linear-gradient(90deg, #ed82ad13 0 1px, transparent 1px 36px),
+        repeating-linear-gradient(0deg, #ed82ad13 0 1px, transparent 1px 36px);
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #8a2460; outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    .shell {
+      width: min(67rem, calc(100% - 2.5rem));
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .masthead, .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    .wordmark { color: var(--rose); font: italic 700 1.15rem var(--serif); }
+    .footer { justify-content: center; text-align: center; }
+    main { flex: 1; display: grid; align-items: center; padding: 1.25rem 0; }
+    .diary {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      max-width: 57rem;
+      width: 100%;
+      margin: auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 2rem;
+      background: var(--paper);
+      box-shadow: 0 1.5rem 4rem #9f3e6421, 0 .3rem .9rem #9f3e6412;
+    }
+    .illustration {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      min-height: 31rem;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 48% 47%, #ffeef5 0, #ffd8e9 48%, #f6abc9 100%);
+      border-right: 1px solid var(--line);
+    }
+    .illustration::before {
+      content: '';
+      position: absolute;
+      inset: 1rem;
+      border: 1px dashed #a529625d;
+      border-radius: 1.25rem;
+    }
+    .book {
+      position: relative;
+      width: 11.5rem;
+      height: 14.5rem;
+      display: grid;
+      place-items: center;
+      transform: rotate(-11deg);
+      border: 1px solid #c95383;
+      border-radius: .65rem 1.3rem 1.3rem .65rem;
+      background: linear-gradient(90deg, #cf5991 0 8%, transparent 8% 10%, #e87da9 10% 13%, transparent 13%),
+        linear-gradient(150deg, #ffbad8, #f284b2 72%);
+      box-shadow: .32rem .45rem 0 -.05rem #fff4f8, .48rem .65rem 0 -.06rem #ba4b7a,
+        1.1rem 1.5rem 2rem #a5296240;
+      color: #702348;
+    }
+    .book::before { content: ''; position: absolute; inset: .65rem .65rem .65rem 1.55rem; border: 1px solid #a5296270; border-radius: .75rem; }
+    .book::after { content: ''; position: absolute; top: -.12rem; right: 1.3rem; width: .9rem; height: 2rem; background: #943360; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
+    .book-title { margin-left: .85rem; text-align: center; font: italic 700 1.55rem/1.05 var(--serif); }
+    .book-title span { display: block; margin-bottom: .65rem; font: 2.7rem/1 var(--serif); }
+    .bow {
+      position: absolute;
+      z-index: 1;
+      top: 18%;
+      right: 19%;
+      width: 4.5rem;
+      height: 2.5rem;
+      color: #b6326d;
+      transform: rotate(17deg);
+      filter: drop-shadow(0 .25rem .17rem #9c2e5340);
+    }
+    .bow::before, .bow::after { content: ''; position: absolute; top: .2rem; width: 53%; height: 80%; background: linear-gradient(#fb8bb8, #d95289); border: 1px solid currentColor; border-radius: 28% 68% 50% 31%; }
+    .bow::before { left: 0; transform: rotate(12deg); }
+    .bow::after { right: 0; transform: rotate(-12deg) scaleX(-1); }
+    .bow i { position: absolute; z-index: 1; inset: .67rem 1.85rem; border: 1px solid currentColor; border-radius: .35rem; background: #f994be; }
+    .sticker { position: absolute; font-family: var(--serif); line-height: 1; }
+    .flower { bottom: 18%; left: 16%; color: #a52962; font-size: 3.25rem; transform: rotate(-12deg); text-shadow: 2px 2px #fff4f8; }
+    .sparkle { top: 25%; left: 15%; color: #922857; font-size: 1.7rem; }
+    .little-heart { bottom: 21%; right: 14%; color: #922857; font-size: 1.85rem; transform: rotate(16deg); }
+    .diary-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 5vw, 3.6rem); }
+    .eyebrow { color: var(--rose); font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--serif); }
+    h1, .intro-title { margin: .65rem 0 .9rem; font-size: clamp(2.75rem, 6vw, 4.75rem); line-height: .99; letter-spacing: -.065em; }
+    h1 em, .intro-title em { color: var(--rose); }
+    .summary { color: var(--muted); max-width: 29ch; }
+    .gate-form { margin-top: 1.75rem; }
+    .gate-form label { display: block; margin-bottom: .4rem; color: var(--ink); font-size: .9rem; font-weight: 700; }
+    .gate-controls { display: flex; align-items: center; gap: .75rem; }
+    .gate-controls input {
+      width: 100%;
+      min-width: 0;
+      padding: .85rem 1rem;
+      border: 1px solid #d78dab;
+      border-radius: .8rem;
+      background: white;
+      color: var(--ink);
+    }
+    input::placeholder { color: #866277; }
+    input[aria-invalid="true"] { border-color: var(--rose); }
+    .unlock {
+      position: relative;
+      isolation: isolate;
+      flex: 0 0 5.65rem;
+      height: 4.4rem;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 700;
+      padding: 0 0 .45rem;
+      filter: drop-shadow(0 .23rem .19rem #a5296240);
+    }
+    .unlock::before { content: ''; position: absolute; inset: 0; z-index: -1; clip-path: shape(from 50% 94%, curve to 0% 32% with 23% 72% / 0% 55%, curve to 50% 24% with 0% 0% / 32% -2%, curve to 100% 32% with 68% -2% / 100% 0%, curve to 50% 94% with 100% 55% / 77% 72%); background: var(--rose); }
+    @supports not (clip-path: shape(from 0 0, close)) {
+      .unlock::before { clip-path: polygon(50% 94%, 12% 57%, 2% 37%, 3% 20%, 15% 9%, 32% 7%, 50% 24%, 68% 7%, 85% 9%, 97% 20%, 98% 37%, 88% 57%); }
+    }
+    .unlock:hover::before { background: #8b1e50; }
+    .error { min-height: 2.7em; margin-top: .4rem; color: #972051; font-size: .88rem; }
+    .reveal { animation: reveal .44s ease-out both; }
+    .opened .book { animation: open-book .52s ease-out both; }
+    .opened .little-heart { animation: float-heart .7s ease-out both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(.8rem); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes open-book { from { transform: rotate(-11deg) scale(.96); } to { transform: rotate(-5deg) scale(1.05); } }
+    @keyframes float-heart { 0% { opacity: 0; transform: translateY(.8rem) rotate(16deg); } 100% { opacity: 1; transform: translateY(0) rotate(16deg); } }
+    .pill { width: fit-content; max-width: 100%; padding: .8rem 1.2rem; border: 1px solid var(--rose); border-radius: 2rem; background: var(--rose); color: white; font-weight: 700; text-align: center; }
+    .pill:hover { background: #8b1e50; }
+    .diary-copy > .pill { margin-top: 1.5rem; }
+    .sprinkles { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+    .sprinkles span { position: absolute; top: 54%; left: var(--x); color: var(--rose); font-size: var(--size); opacity: 0; animation: sprinkle 1.25s var(--delay) ease-out both; }
+    @keyframes sprinkle { 15% { opacity: .75; } 100% { opacity: 0; transform: translate(var(--drift), -9rem) rotate(24deg); } }
+    .map { width: min(100%, 57rem); margin: auto; }
+    .map-heading { margin-bottom: 1.5rem; text-align: center; }
+    .map-heading h2 { margin: .3rem 0 .4rem; font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.03; letter-spacing: -.055em; }
+    .map-heading p:last-child { color: var(--muted); }
+    .thought-grid { display: grid; grid-template-columns: 1fr 1.12fr 1.12fr 1fr; gap: .75rem; }
+    .tile {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: .3rem;
+      min-height: 7.4rem;
+      padding: .85rem .55rem;
+      border: 1px solid var(--edge, #e8abc7);
+      border-radius: 1.45rem;
+      background: var(--tile, #ffe0ee);
+      color: var(--ink);
+      box-shadow: 0 .25rem .5rem #7023480a;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .tile:hover { transform: translateY(-3px); box-shadow: 0 .45rem .9rem #70234819; }
+    .tile-icon { color: var(--icon, var(--rose)); font: 1.8rem/1 var(--serif); }
+    .tile-label { font: 700 clamp(1rem, 2vw, 1.25rem)/1.12 var(--serif); }
+    .tile-us {
+      grid-area: 1 / 2 / span 2 / span 2;
+      min-height: 15.55rem;
+      border-radius: 2rem;
+      border-color: #d878a3;
+      background: radial-gradient(ellipse at 48% 30%, #ffdfed, #f9aaca);
+    }
+    .tile-us .tile-icon { font-size: 3.75rem; }
+    .tile-us .tile-label { font-size: clamp(2rem, 5vw, 3.35rem); letter-spacing: -.05em; }
+    .tile-us small { color: #73324f; font-size: .85rem; }
+    .lilac { --tile: #f0e5ff; --edge: #d6bbee; --icon: #78438d; }
+    .blue { --tile: #e6efff; --edge: #beceed; --icon: #3d5995; }
+    .peach { --tile: #ffecdf; --edge: #efc3af; --icon: #963e44; }
+    .plum { --tile: #633956; --edge: #633956; --icon: #ffb8da; color: #fff6fc; }
+    .cat { position: relative; display: inline-block; width: 1.85rem; height: 1.25rem; margin-top: .35rem; border: 2px solid #89355d; border-radius: 48%; background: radial-gradient(circle at 30% 58%, #89355d 1px, transparent 1.5px), radial-gradient(circle at 70% 58%, #89355d 1px, transparent 1.5px), #fff8fc; }
+    .cat::before, .cat::after { content: ''; position: absolute; top: -.37rem; width: .55rem; height: .57rem; background: #89355d; border-radius: 75% 24% 0 0; }
+    .cat::before { left: -.02rem; transform: rotate(-19deg); }
+    .cat::after { right: -.05rem; transform: rotate(18deg); background: #cf477e; }
+    .random { display: grid; justify-items: center; gap: .75rem; margin-top: 1.25rem; padding: 1.1rem; border: 1px dashed #d78dab; border-radius: 1.45rem; background: #fff8fbbd; text-align: center; }
+    .random .pill { background: #fffafd; color: var(--rose); }
+    .random .pill:hover { background: #ffe0ee; }
+    .random p { min-height: 1.55em; color: var(--muted); }
+    dialog { width: min(29rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: clamp(1.5rem, 5vw, 2.5rem); border: 1px solid var(--line); border-radius: 1.6rem; color: var(--ink); background: var(--paper); box-shadow: 0 1.5rem 4rem #50243d38; }
+    dialog[open] { animation: reveal .22s ease-out both; }
+    dialog::backdrop { background: #50243d72; }
+    .note-icon { color: var(--rose); font: 2.35rem/1 var(--serif); }
+    dialog h3 { margin: .55rem 0 .65rem; font-size: 2.25rem; line-height: 1.05; letter-spacing: -.035em; }
+    dialog p { color: var(--muted); }
+    .note-detail { margin-top: .85rem; padding: .75rem .9rem; border-radius: .75rem; color: var(--ink); background: #f8e5f8; font-size: .92rem; }
+    dialog .pill { margin-top: 1.1rem; }
+    @media (max-width: 42rem) {
+      .shell { width: min(31rem, calc(100% - 1.5rem)); }
+      main { padding: .35rem 0; }
+      .masthead, .footer { padding: .8rem .2rem; }
+      .masthead > :last-child { flex-shrink: 0; text-align: right; }
+      .diary { grid-template-columns: 1fr; border-radius: 1.45rem; }
+      .illustration { min-height: 12.2rem; border-right: 0; border-bottom: 1px solid var(--line); }
+      .illustration::before { inset: .65rem; }
+      .book { scale: .62; margin: -1.5rem 0; }
+      .bow { scale: .7; top: 13%; right: 22%; }
+      .flower { font-size: 2.5rem; }
+      .diary-copy { padding: 1.35rem 1.25rem 1rem; }
+      .gate-form { margin-top: .85rem; }
+      .error { min-height: 1.5em; }
+      .thought-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+      .tile { min-height: 6.5rem; }
+      .tile-us { grid-area: 1 / 1 / 2 / 3; min-height: 12.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .tile:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <span class="wordmark"><span aria-hidden="true">♡</span> The little pink diary</span>
+      <span>For your eyes only</span>
+    </header>
+    <main>
+      <section class="diary" id="diary">
+        <div class="illustration" aria-hidden="true">
+          <span class="sticker sparkle">✦</span>
+          <span class="sticker flower">✿</span>
+          <span class="sticker little-heart">♡</span>
+          <div class="book"><div class="book-title"><span>♡</span>My favorite<br>mind</div></div>
+          <span class="bow"><i></i></span>
+        </div>
+        <div class="diary-copy" id="gate">
+          <p class="eyebrow">A little gift for you</p>
+          <h1>A diary<br>full of <em>you.</em></h1>
+          <p class="summary">I made you a tiny pink world. The good stuff is behind the heart lock.</p>
+          <form class="gate-form" id="gate-form" novalidate>
+            <label for="passcode">Passcode</label>
+            <div class="gate-controls">
+              <input id="passcode" type="password" placeholder="Enter the passcode" autocapitalize="off" spellcheck="false" aria-describedby="gate-error" required>
+              <button class="unlock" type="submit">Unlock</button>
+            </div>
+            <p class="error" id="gate-error" role="status" aria-atomic="true"></p>
+          </form>
+        </div>
+        <div class="diary-copy" id="welcome" hidden>
+          <p class="eyebrow">The diary is open</p>
+          <h2 class="intro-title" id="welcome-title" tabindex="-1">Hi, <em>my love.</em></h2>
+          <p class="summary">I drew a little map of the things that make you, you. I may have given us the biggest room.</p>
+          <button class="pill" id="open-map" type="button">Click here to see what your mind looks like</button>
+        </div>
+      </section>
+
+      <section class="map" id="mind" aria-labelledby="mind-title" hidden>
+        <div class="map-heading">
+          <p class="eyebrow">Inside the little pink diary</p>
+          <h2 id="mind-title" tabindex="-1">What your mind looks like</h2>
+          <p>Pick a thought to open a little note.</p>
+        </div>
+        <div class="thought-grid">
+          <button class="tile tile-us" type="button" data-note="us"><span class="tile-icon" aria-hidden="true">♥</span><span class="tile-label">You &amp; me</span><small>Five years together</small></button>
+          <button class="tile" type="button" data-note="kitty"><span class="cat" aria-hidden="true"></span><span class="tile-label">Hello Kitty</span></button>
+          <button class="tile" type="button" data-note="pink"><span class="tile-icon" aria-hidden="true">✿</span><span class="tile-label">Pink</span></button>
+          <button class="tile lilac" type="button" data-note="hair"><span class="tile-icon" aria-hidden="true">✧</span><span class="tile-label">Hair experiments</span></button>
+          <button class="tile plum" type="button" data-note="music"><span class="tile-icon" aria-hidden="true">♫</span><span class="tile-label">Music</span></button>
+          <button class="tile blue" type="button" data-note="travel"><span class="tile-icon" aria-hidden="true">✈</span><span class="tile-label">Travel</span></button>
+          <button class="tile peach" type="button" data-note="food"><span class="tile-icon" aria-hidden="true">♡</span><span class="tile-label">Food</span></button>
+          <button class="tile lilac" type="button" data-note="care"><span class="tile-icon" aria-hidden="true">✦</span><span class="tile-label">Self-care</span></button>
+          <button class="tile blue" type="button" data-note="money"><span class="tile-icon" aria-hidden="true">$</span><span class="tile-label">Money</span></button>
+        </div>
+        <div class="random">
+          <button class="pill" id="random-button" type="button">Show me another thought <span aria-hidden="true">✦</span></button>
+          <p id="random-thought" role="status" aria-atomic="true">There’s always another little thought floating around.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">Made with love and a completely reasonable amount of pink. <span aria-hidden="true">♡</span></footer>
+  </div>
+
+  <dialog id="note" aria-labelledby="note-title" aria-describedby="note-copy note-detail">
+    <span class="note-icon" id="note-icon" aria-hidden="true"></span>
+    <h3 id="note-title"></h3>
+    <p id="note-copy"></p>
+    <p class="note-detail" id="note-detail" hidden></p>
+    <form method="dialog"><button class="pill" type="submit" autofocus>Close note</button></form>
+  </dialog>
+  <div class="sprinkles" id="sprinkles" aria-hidden="true"></div>
+
+  <script>
+    const notes = {
+      us: {
+        icon: '♥', title: 'You & me',
+        copy: 'Five years with you, and I still get excited to tell you the smallest things about my day. I love how much you love us. Even the ordinary days feel like something I want to keep when I spend them with you.',
+        detail: 'I’d choose you all over again. I’d still ask for a bite of your food, though.'
+      },
+      kitty: {
+        icon: '♡', title: 'Hello Kitty headquarters',
+        copy: 'There’s an entire department in here devoted to tiny cats and impractically large bows. The official position is that almost anything can be improved by adding a bow.'
+      },
+      pink: {
+        icon: '✿', title: 'Pink, obviously',
+        copy: 'Your favorite color has very quietly taken over the wallpaper, the furniture, and the sign on the way in. I was going to pick an accent color and then I picked another pink.'
+      },
+      hair: {
+        icon: '✧', title: 'The hair lab',
+        copy: 'Purple gets to feel like the main character until blue walks in and you start thinking about dye again. I fully support this ongoing experiment.',
+        detail: 'Current hair color mood · Purple with a strong chance of blue.'
+      },
+      music: {
+        icon: '♫', title: 'The listening room',
+        copy: 'The lights are low, the headphones are on, and deciding what to play next is a serious matter.',
+        detail: 'On rotation · Lil Peep, The Neighbourhood, TV Girl, and Crystal Castles.'
+      },
+      travel: {
+        icon: '✈', title: 'Somewhere new',
+        copy: 'A new place to explore, a street we turn down just because it looks pretty, and a very important stop for something delicious. I’d love to get a little lost with you.'
+      },
+      food: {
+        icon: '♡', title: 'Snack headquarters',
+        copy: 'A good meal can change the whole day. Ordering fries for the table is a lovely idea, as long as the table understands that most of them are yours.'
+      },
+      care: {
+        icon: '✦', title: 'Operation soft skin',
+        copy: 'Shower complete. Clean pajamas deployed. Skincare underway. Please hold all other business until the face feels appropriately moisturized.'
+      },
+      money: {
+        icon: '$', title: 'The tiny treasury',
+        copy: 'You love money. So do I. It’s nice to have a little extra for snacks, a trip, or something with a bow that we will both agree was essential.'
+      }
+    };
+    const thoughts = [
+      'Five years in and I still want to tell you every bit of gossip first.',
+      'A bow would improve this. I haven’t even seen it yet.',
+      'If it comes in pink, the decision has already been made.',
+      'Purple hair today. A little blue tomorrow? The lab is taking suggestions.',
+      'One more song, then I’m taking my headphones off. Probably.',
+      'We should go somewhere new and let lunch decide the itinerary.',
+      'I love you enough to share my fries. I may ask how many you’re taking.',
+      'Thinking about clean pajamas with the seriousness they deserve.',
+      'I would look adorable with a slightly larger bank balance.'
+    ];
+
+    const byId = (id) => document.getElementById(id);
+    const diary = byId('diary');
+    const gateForm = byId('gate-form');
+    const passcode = byId('passcode');
+    const gateError = byId('gate-error');
+    const mind = byId('mind');
+    const note = byId('note');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let noteOpener;
+    let thoughtQueue = [];
+    let previousThought;
+
+    function celebrate() {
+      if (motion.matches) return;
+      const sprinkles = byId('sprinkles');
+      for (let i = 0; i < 8; i++) {
+        const heart = document.createElement('span');
+        heart.textContent = i % 2 ? '♡' : '✦';
+        heart.style.setProperty('--x', `${12 + i * 11}%`);
+        heart.style.setProperty('--size', `${1 + (i % 3) * .45}rem`);
+        heart.style.setProperty('--delay', `${i * 35}ms`);
+        heart.style.setProperty('--drift', `${i % 2 ? 24 : -24}px`);
+        sprinkles.append(heart);
+      }
+      window.setTimeout(() => sprinkles.replaceChildren(), 1600);
+    }
+
+    gateForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (passcode.value !== PASSCODE) {
+        gateError.textContent = passcode.value ? 'The heart lock says “nice try, cutie.”' : 'The heart lock needs a little passcode first.';
+        passcode.setAttribute('aria-invalid', 'true');
+        passcode.focus();
+        passcode.select();
+        if (!motion.matches) {
+          passcode.getAnimations().forEach((animation) => animation.cancel());
+          passcode.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 310 });
+        }
+        return;
+      }
+      passcode.value = '';
+      byId('gate').hidden = true;
+      const welcome = byId('welcome');
+      welcome.hidden = false;
+      welcome.classList.add('reveal');
+      diary.classList.add('opened');
+      byId('welcome-title').focus();
+      celebrate();
+    });
+
+    passcode.addEventListener('input', () => {
+      passcode.removeAttribute('aria-invalid');
+      gateError.textContent = '';
+    });
+
+    byId('open-map').addEventListener('click', () => {
+      diary.hidden = true;
+      mind.hidden = false;
+      mind.classList.add('reveal');
+      byId('mind-title').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+
+    document.querySelector('.thought-grid').addEventListener('click', (event) => {
+      const tile = event.target.closest('[data-note]');
+      if (!tile) return;
+      const entry = notes[tile.dataset.note];
+      const detail = byId('note-detail');
+      byId('note-icon').textContent = entry.icon;
+      byId('note-title').textContent = entry.title;
+      byId('note-copy').textContent = entry.copy;
+      detail.textContent = entry.detail || '';
+      detail.hidden = !entry.detail;
+      noteOpener = tile;
+      note.showModal();
+    });
+    note.addEventListener('close', () => noteOpener?.focus());
+
+    byId('random-button').addEventListener('click', () => {
+      if (!thoughtQueue.length) thoughtQueue = [...thoughts];
+      const choices = thoughtQueue.filter((thought) => thought !== previousThought);
+      const thought = choices[Math.floor(Math.random() * choices.length)];
+      thoughtQueue.splice(thoughtQueue.indexOf(thought), 1);
+      previousThought = thought;
+      byId('random-thought').textContent = thought;
+    });
+  </script>
+</body>
+</html>

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#fff1f6">
   <title>What your mind looks like ♡</title>
   <script>
-    // EDIT YOUR PASSCODE HERE. This is a playful gate visible in the page source.
-    const PASSCODE = '6767';
+    // EDIT YOUR FOUR-DIGIT PIN HERE. It is visible in the page source.
+    const PASSCODE = '2021';
   </script>
   <style>
     :root {
@@ -132,17 +132,41 @@
     .gate-form { margin-top: 1.75rem; }
     .gate-form label { display: block; margin-bottom: .4rem; color: var(--ink); font-size: .9rem; font-weight: 700; }
     .gate-controls { display: flex; align-items: center; gap: .75rem; }
-    .gate-controls input {
-      width: 100%;
+    .pin {
+      position: relative;
+      flex: 1 1 14rem;
       min-width: 0;
-      padding: .85rem 1rem;
+      max-width: 14rem;
+    }
+    .pin input {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: text;
+    }
+    .pin-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+    .pin-slots span {
+      display: grid;
+      place-items: center;
+      height: 3.2rem;
       border: 1px solid #d78dab;
-      border-radius: .8rem;
+      border-radius: .75rem;
       background: white;
       color: var(--ink);
+      font: 700 1.65rem/1 var(--serif);
+      font-variant-numeric: lining-nums tabular-nums;
+      box-shadow: inset 0 -.15rem #fbe9f1;
     }
-    input::placeholder { color: #866277; }
-    input[aria-invalid="true"] { border-color: var(--rose); }
+    .pin-slots span:empty::after { content: ''; width: .35rem; height: .35rem; border-radius: 50%; background: #d78dab; }
+    .pin-slots [data-filled] { background: #fff2f8; animation: pin-pop .2s ease-out; }
+    .pin input:focus + .pin-slots [data-current] { outline: 2px solid #8a2460; outline-offset: 2px; }
+    .pin input:focus + .pin-slots [data-selected] { background: #f7d4e4; }
+    .pin input[aria-invalid="true"] + .pin-slots span { border-color: var(--rose); }
+    @keyframes pin-pop { 50% { transform: translateY(-.2rem); } }
     .unlock {
       position: relative;
       isolation: isolate;
@@ -163,17 +187,87 @@
     .unlock:hover::before { background: #8b1e50; }
     .error { min-height: 2.7em; margin-top: .4rem; color: #972051; font-size: .88rem; }
     .reveal { animation: reveal .44s ease-out both; }
-    .opened .book { animation: open-book .52s ease-out both; }
-    .opened .little-heart { animation: float-heart .7s ease-out both; }
     @keyframes reveal { from { opacity: 0; transform: translateY(.8rem); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes open-book { from { transform: rotate(-11deg) scale(.96); } to { transform: rotate(-5deg) scale(1.05); } }
-    @keyframes float-heart { 0% { opacity: 0; transform: translateY(.8rem) rotate(16deg); } 100% { opacity: 1; transform: translateY(0) rotate(16deg); } }
     .pill { width: fit-content; max-width: 100%; padding: .8rem 1.2rem; border: 1px solid var(--rose); border-radius: 2rem; background: var(--rose); color: white; font-weight: 700; text-align: center; }
     .pill:hover { background: #8b1e50; }
     .diary-copy > .pill { margin-top: 1.5rem; }
-    .sprinkles { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-    .sprinkles span { position: absolute; top: 54%; left: var(--x); color: var(--rose); font-size: var(--size); opacity: 0; animation: sprinkle 1.25s var(--delay) ease-out both; }
-    @keyframes sprinkle { 15% { opacity: .75; } 100% { opacity: 0; transform: translate(var(--drift), -9rem) rotate(24deg); } }
+    .gift-wrap { position: fixed; z-index: 3; inset: 0; overflow: hidden; }
+    .gift-paper {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: calc(50% + 1px);
+      background: radial-gradient(circle, #fff4f9b3 2px, transparent 3px) 0 0 / 24px 24px,
+        repeating-linear-gradient(135deg, #ffb9d6 0 14px, #ffd6e7 14px 28px);
+      animation: wrap-in .54s cubic-bezier(.2,.8,.25,1) both,
+        wrap-out .74s .94s cubic-bezier(.65,0,.22,1) forwards;
+    }
+    .gift-paper-left { left: 0; --closed-edge: right; --offscreen: -102%; }
+    .gift-paper-right { right: 0; --closed-edge: left; --offscreen: 102%; }
+    .gift-paper::before, .gift-paper::after {
+      content: '';
+      position: absolute;
+      background: linear-gradient(90deg, #ce4e85, #fb99c5 34%, #ea76ad 72%, #c7437b);
+      box-shadow: 0 .2rem .75rem #9a265746;
+    }
+    .gift-paper::before { inset: 0; background-size: clamp(1.6rem, 4.5vw, 3rem) 100%; background-position: var(--closed-edge); background-repeat: no-repeat; box-shadow: none; }
+    .gift-paper::after { top: 50%; left: 0; right: 0; height: clamp(2.5rem, 7vw, 4.4rem); transform: translateY(-50%); background: linear-gradient(#d25088, #fb9ac5 36%, #e877ab 74%, #c7437b); }
+    @keyframes wrap-in { from { transform: translateX(var(--offscreen)); } to { transform: translateX(0); } }
+    @keyframes wrap-out { from { transform: translateX(0); } to { transform: translateX(var(--offscreen)); } }
+    .gift-seal {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: 10rem;
+      height: 7rem;
+      animation: untie 1.15s .14s ease-out both;
+    }
+    .gift-seal .bow { top: 44%; right: 50%; transform: translate(50%, -50%) rotate(-10deg) scale(2); }
+    .ribbon-tail {
+      position: absolute;
+      top: 44%;
+      left: calc(50% - .3rem);
+      width: 1.6rem;
+      height: 3.8rem;
+      background: linear-gradient(90deg, #dd5b95, #ffabd0 62%, #d9548d);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
+      transform: rotate(-28deg);
+      transform-origin: 50% 0;
+    }
+    .ribbon-tail:first-child { left: calc(50% - 1.3rem); transform: rotate(21deg); }
+    @keyframes untie {
+      0% { transform: translate(-50%, -50%) scale(.4) rotate(-14deg); opacity: 0; }
+      37% { transform: translate(-50%, -50%) scale(1.04) rotate(0); opacity: 1; }
+      63% { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 1; }
+      100% { transform: translate(-50%, -90%) scale(1.2) rotate(19deg); opacity: 0; }
+    }
+    .bloom {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 4.75rem;
+      height: 4.75rem;
+      opacity: 0;
+      font: 3.25rem/1 var(--serif);
+      color: var(--bloom-color, #b8346e);
+      filter: drop-shadow(1px 2px 0 #fff8fc);
+      --dx: calc(var(--x) * min(1vw, 10px));
+      --dy: calc(var(--y) * min(1vh, 8px));
+      animation: bloom 1.15s calc(.87s + var(--delay, 0ms)) cubic-bezier(.22,.7,.26,1) both;
+    }
+    .bloom .bow { top: 50%; right: 50%; transform: translate(50%, -50%) scale(.83); }
+    .bloom .cat { transform: scale(1.95); }
+    .bloom .cat .bow { z-index: 1; top: -.25rem; right: -.37rem; transform: translate(50%, -50%) rotate(18deg) scale(.24); }
+    @keyframes bloom {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.12) rotate(-18deg); }
+      22% { opacity: 1; }
+      66% { opacity: 1; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.08) rotate(var(--tilt)); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) - 2rem)) scale(.92) rotate(var(--tilt)); }
+    }
     .map { width: min(100%, 57rem); margin: auto; }
     .map-heading { margin-bottom: 1.5rem; text-align: center; }
     .map-heading h2 { margin: .3rem 0 .4rem; font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.03; letter-spacing: -.055em; }
@@ -235,10 +329,12 @@
       .illustration { min-height: 12.2rem; border-right: 0; border-bottom: 1px solid var(--line); }
       .illustration::before { inset: .65rem; }
       .book { scale: .62; margin: -1.5rem 0; }
-      .bow { scale: .7; top: 13%; right: 22%; }
+      .illustration > .bow { scale: .7; top: 13%; right: 22%; }
       .flower { font-size: 2.5rem; }
       .diary-copy { padding: 1.35rem 1.25rem 1rem; }
       .gate-form { margin-top: .85rem; }
+      .gate-controls { gap: .6rem; }
+      .unlock { flex-basis: 4.85rem; height: 3.9rem; }
       .error { min-height: 1.5em; }
       .thought-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
       .tile { min-height: 6.5rem; }
@@ -270,9 +366,12 @@
           <h1>A diary<br>full of <em>you.</em></h1>
           <p class="summary">I made you a tiny pink world. The good stuff is behind the heart lock.</p>
           <form class="gate-form" id="gate-form" novalidate>
-            <label for="passcode">Passcode</label>
+            <label for="passcode">4-digit PIN</label>
             <div class="gate-controls">
-              <input id="passcode" type="password" placeholder="Enter the passcode" autocapitalize="off" spellcheck="false" aria-describedby="gate-error" required>
+              <div class="pin">
+                <input id="passcode" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="[0-9]{4}" aria-describedby="gate-error" required>
+                <div class="pin-slots" id="pin-slots" aria-hidden="true"><span data-current></span><span></span><span></span><span></span></div>
+              </div>
               <button class="unlock" type="submit">Unlock</button>
             </div>
             <p class="error" id="gate-error" role="status" aria-atomic="true"></p>
@@ -319,7 +418,24 @@
     <p class="note-detail" id="note-detail" hidden></p>
     <form method="dialog"><button class="pill" type="submit" autofocus>Close note</button></form>
   </dialog>
-  <div class="sprinkles" id="sprinkles" aria-hidden="true"></div>
+  <div class="gift-wrap" id="gift-wrap" aria-hidden="true" hidden>
+    <div class="gift-paper gift-paper-left"></div>
+    <div class="gift-paper gift-paper-right"></div>
+    <div class="gift-seal">
+      <span class="ribbon-tail"></span><span class="ribbon-tail"></span>
+      <span class="bow"><i></i></span>
+    </div>
+    <span class="bloom" style="--x: -31; --y: -22; --tilt: -14deg; --delay: 70ms"><span class="cat"><span class="bow"><i></i></span></span></span>
+    <span class="bloom" style="--x: 30; --y: -17; --tilt: 16deg"><span class="cat"><span class="bow"><i></i></span></span></span>
+    <span class="bloom" style="--x: -21; --y: 25; --tilt: 10deg; --delay: 150ms"><span class="cat"><span class="bow"><i></i></span></span></span>
+    <span class="bloom" style="--x: 1; --y: -34; --tilt: -13deg; --delay: 100ms"><span class="bow"><i></i></span></span>
+    <span class="bloom" style="--x: 33; --y: 18; --tilt: 13deg; --delay: 80ms"><span class="bow"><i></i></span></span>
+    <span class="bloom" style="--x: -34; --y: 3; --tilt: -20deg; --delay: 40ms">✿</span>
+    <span class="bloom" style="--x: 13; --y: 30; --tilt: 16deg; --delay: 175ms; --bloom-color: #9652ab">✿</span>
+    <span class="bloom" style="--x: 33; --y: -33; --tilt: 13deg; --delay: 130ms">✿</span>
+    <span class="bloom" style="--x: 9; --y: -16; --tilt: 20deg; --delay: 135ms">♡</span>
+    <span class="bloom" style="--x: -11; --y: 10; --tilt: -9deg; --delay: 55ms; --bloom-color: #9652ab">✦</span>
+  </div>
 
   <script>
     const notes = {
@@ -379,6 +495,8 @@
     const diary = byId('diary');
     const gateForm = byId('gate-form');
     const passcode = byId('passcode');
+    const pinSlots = byId('pin-slots');
+    const digits = [...pinSlots.children];
     const gateError = byId('gate-error');
     const mind = byId('mind');
     const note = byId('note');
@@ -387,48 +505,77 @@
     let thoughtQueue = [];
     let previousThought;
 
-    function celebrate() {
-      if (motion.matches) return;
-      const sprinkles = byId('sprinkles');
-      for (let i = 0; i < 8; i++) {
-        const heart = document.createElement('span');
-        heart.textContent = i % 2 ? '♡' : '✦';
-        heart.style.setProperty('--x', `${12 + i * 11}%`);
-        heart.style.setProperty('--size', `${1 + (i % 3) * .45}rem`);
-        heart.style.setProperty('--delay', `${i * 35}ms`);
-        heart.style.setProperty('--drift', `${i % 2 ? 24 : -24}px`);
-        sprinkles.append(heart);
-      }
-      window.setTimeout(() => sprinkles.replaceChildren(), 1600);
+    function renderPin() {
+      const { value, selectionStart, selectionEnd } = passcode;
+      const activeIndex = Math.min(selectionStart, digits.length - 1);
+      digits.forEach((slot, index) => {
+        const digit = value[index] || '';
+        slot.textContent = digit;
+        slot.toggleAttribute('data-filled', Boolean(digit));
+        slot.toggleAttribute('data-current', index === activeIndex);
+        slot.toggleAttribute('data-selected', index >= selectionStart && index < selectionEnd);
+      });
+    }
+
+    async function unwrapDiary() {
+      const gate = byId('gate');
+      const gift = byId('gift-wrap');
+      const welcome = byId('welcome');
+      passcode.readOnly = true;
+      gate.inert = true;
+      gift.hidden = motion.matches;
+
+      const animations = gift.getAnimations({ subtree: true });
+      const finished = Promise.allSettled(animations.map((animation) => animation.finished));
+      const wrapping = animations.find((animation) => animation.animationName === 'wrap-in');
+      if (wrapping) await Promise.allSettled([wrapping.finished]);
+
+      gate.hidden = true;
+      passcode.value = '';
+      welcome.inert = true;
+      welcome.hidden = false;
+      await finished;
+      gift.hidden = true;
+      welcome.inert = false;
+      byId('welcome-title').focus();
     }
 
     gateForm.addEventListener('submit', (event) => {
       event.preventDefault();
+      if (passcode.readOnly) return;
       if (passcode.value !== PASSCODE) {
-        gateError.textContent = passcode.value ? 'The heart lock says “nice try, cutie.”' : 'The heart lock needs a little passcode first.';
+        gateError.textContent = passcode.value.length === digits.length
+          ? 'The heart lock says “nice try, cutie.”'
+          : 'The heart lock needs all four digits.';
         passcode.setAttribute('aria-invalid', 'true');
         passcode.focus();
         passcode.select();
+        renderPin();
         if (!motion.matches) {
-          passcode.getAnimations().forEach((animation) => animation.cancel());
-          passcode.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 310 });
+          pinSlots.getAnimations().forEach((animation) => animation.cancel());
+          pinSlots.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 310 });
         }
         return;
       }
-      passcode.value = '';
-      byId('gate').hidden = true;
-      const welcome = byId('welcome');
-      welcome.hidden = false;
-      welcome.classList.add('reveal');
-      diary.classList.add('opened');
-      byId('welcome-title').focus();
-      celebrate();
+      unwrapDiary();
     });
 
     passcode.addEventListener('input', () => {
+      const raw = passcode.value;
+      const cleaned = raw.replace(/[^0-9]/g, '').slice(0, digits.length);
+      if (raw !== cleaned) {
+        const caret = raw.slice(0, passcode.selectionStart).replace(/[^0-9]/g, '').length;
+        passcode.value = cleaned;
+        passcode.setSelectionRange(caret, caret);
+      }
+      renderPin();
       passcode.removeAttribute('aria-invalid');
       gateError.textContent = '';
+      if (cleaned.length === digits.length) gateForm.requestSubmit();
     });
+    passcode.addEventListener('focus', renderPin);
+    passcode.addEventListener('select', renderPin);
+    passcode.addEventListener('keyup', renderPin);
 
     byId('open-map').addEventListener('click', () => {
       diary.hidden = true;

@@ -126,8 +126,8 @@
     .diary-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 5vw, 3.6rem); }
     .eyebrow { color: var(--rose); font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
     h1, h2, h3 { font-family: var(--serif); }
-    h1, .intro-title { margin: .65rem 0 .9rem; font-size: clamp(2.75rem, 6vw, 4.75rem); line-height: .99; letter-spacing: -.065em; }
-    h1 em, .intro-title em { color: var(--rose); }
+    h1 { margin: .65rem 0 .9rem; font-size: clamp(2.75rem, 6vw, 4.75rem); line-height: .99; letter-spacing: -.065em; }
+    h1 em { color: var(--rose); }
     .summary { color: var(--muted); max-width: 29ch; }
     .gate-form { margin-top: 1.75rem; }
     .gate-form label { display: block; margin-bottom: .4rem; color: var(--ink); font-size: .9rem; font-weight: 700; }
@@ -186,11 +186,9 @@
     }
     .unlock:hover::before { background: #8b1e50; }
     .error { min-height: 2.7em; margin-top: .4rem; color: #972051; font-size: .88rem; }
-    .reveal { animation: reveal .44s ease-out both; }
     @keyframes reveal { from { opacity: 0; transform: translateY(.8rem); } to { opacity: 1; transform: translateY(0); } }
     .pill { width: fit-content; max-width: 100%; padding: .8rem 1.2rem; border: 1px solid var(--rose); border-radius: 2rem; background: var(--rose); color: white; font-weight: 700; text-align: center; }
     .pill:hover { background: #8b1e50; }
-    .diary-copy > .pill { margin-top: 1.5rem; }
     .gift-wrap { position: fixed; z-index: 3; inset: 0; overflow: hidden; }
     .gift-paper {
       position: absolute;
@@ -268,50 +266,133 @@
       66% { opacity: 1; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.08) rotate(var(--tilt)); }
       100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) - 2rem)) scale(.92) rotate(var(--tilt)); }
     }
-    .map { width: min(100%, 57rem); margin: auto; }
-    .map-heading { margin-bottom: 1.5rem; text-align: center; }
-    .map-heading h2 { margin: .3rem 0 .4rem; font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.03; letter-spacing: -.055em; }
-    .map-heading p:last-child { color: var(--muted); }
-    .thought-grid { display: grid; grid-template-columns: 1fr 1.12fr 1.12fr 1fr; gap: .75rem; }
-    .tile {
-      display: grid;
-      justify-items: center;
-      align-content: center;
-      gap: .3rem;
-      min-height: 7.4rem;
-      padding: .85rem .55rem;
-      border: 1px solid var(--edge, #e8abc7);
-      border-radius: 1.45rem;
-      background: var(--tile, #ffe0ee);
-      color: var(--ink);
-      box-shadow: 0 .25rem .5rem #7023480a;
-      transition: transform .18s, box-shadow .18s;
+    .home-open { background: radial-gradient(ellipse at 50% 4%, #ffebe5, #f4c3c3); }
+    .home-open .shell { width: min(76rem, calc(100% - 2.25rem)); min-height: 0; }
+    .home-open main { display: block; padding: 1rem 0; }
+    .world {
+      --berry: #851d40;
+      --paper-line: #e9a5ac;
+      color: var(--berry);
+      border: 1px solid #fff2eb;
+      border-radius: 1.6rem;
+      background-color: #ffede6;
+      background-image: radial-gradient(ellipse at 50% 48%, #fff7ef 2%, #ffede644 62%, #f5b8be45),
+        repeating-linear-gradient(31deg, #bd697509 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(118deg, #fffaf9a1 0 1px, transparent 1px 6px);
+      box-shadow: 0 .75rem 2.1rem #8b365128, inset 0 0 0 3px #fff9f38c;
     }
-    .tile:hover { transform: translateY(-3px); box-shadow: 0 .45rem .9rem #70234819; }
-    .tile-icon { color: var(--icon, var(--rose)); font: 1.8rem/1 var(--serif); }
-    .tile-label { font: 700 clamp(1rem, 2vw, 1.25rem)/1.12 var(--serif); }
-    .tile-us {
-      grid-area: 1 / 2 / span 2 / span 2;
-      min-height: 15.55rem;
-      border-radius: 2rem;
-      border-color: #d878a3;
-      background: radial-gradient(ellipse at 48% 30%, #ffdfed, #f9aaca);
+    .world-header { position: relative; display: flex; align-items: center; gap: 1.5rem; min-height: 3.65rem; padding: .65rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--paper-line); background: #fff7f078; border-radius: 1.6rem 1.6rem 0 0; }
+    .world-brand { color: #9d2049; font: italic 700 clamp(1.16rem, 2.2vw, 1.55rem)/1.15 var(--serif); text-decoration: none; }
+    .world-nav { display: flex; align-items: center; gap: clamp(.5rem, 2.3vw, 1.6rem); padding-left: 1.5rem; border-left: 1px solid var(--paper-line); }
+    .world-nav a, .world-nav button, .dock a, .dock button { padding: .3rem; border: 0; background: transparent; color: inherit; font: 700 .96rem/1.2 var(--serif); text-decoration: none; }
+    .world-nav a:hover, .world-nav button:hover, .world-brand:hover { text-decoration: underline; text-underline-offset: .23em; }
+    .nav-icon { display: inline-block; margin-right: .3em; color: #a52754; font: 1.32em/1 var(--serif); }
+    .privacy { margin-left: auto; padding: .35rem .75rem; border-radius: 2rem; white-space: nowrap; background: #fbd0d5; font: italic 1rem/1.2 var(--serif); }
+    .menu-toggle, .dock { display: none; }
+    .world-content { padding: 0 clamp(1rem, 4vw, 3rem) 1.65rem; }
+    .world-hero { position: relative; isolation: isolate; display: grid; justify-items: center; gap: .45rem; padding: 3.75rem 3rem 1.95rem; overflow: clip; text-align: center; }
+    .world-hero h1 { margin: 0; max-width: 24ch; color: #851b3d; font: italic 700 clamp(2.45rem, 4.85vw, 4.25rem)/.99 var(--serif); letter-spacing: -.05em; text-wrap: balance; }
+    .world-hero h1:focus { outline: none; }
+    .world-hero p { max-width: 67ch; color: #833851; font: italic clamp(.95rem, 1.7vw, 1.23rem)/1.35 var(--serif); text-wrap: balance; }
+    .hero-bow { top: 1.1rem; right: 50%; transform: translateX(50%) rotate(-4deg) scale(1.35); }
+    .hero-bow::before, .hero-bow::after { box-shadow: inset 0 .22rem .22rem #ffdce9ad, inset 0 -.24rem .25rem #b33f6a69; }
+    .hero-bow .ribbon-tail { height: 1.8rem; width: .74rem; top: 47%; left: calc(50% + .03rem); transform: rotate(-56deg); }
+    .hero-bow .ribbon-tail:first-child { left: calc(50% - .76rem); transform: rotate(53deg); }
+    .hero-heart { position: absolute; z-index: -1; right: 6%; top: 52%; color: #da6b89; font: 3.2rem/1 var(--serif); transform: rotate(18deg); }
+    .sprig { position: absolute; z-index: -1; left: 1%; bottom: .85rem; width: 4rem; height: 6rem; transform: rotate(21deg); }
+    .sprig i { position: absolute; bottom: 0; left: 42%; width: 55%; height: 91%; border-left: 2px solid #a06a59; border-radius: 50%; transform-origin: 0 100%; }
+    .sprig i::before { content: ''; position: absolute; left: -.27rem; top: -.15rem; width: .65rem; height: .65rem; border-radius: 50%; background: radial-gradient(circle at 32% 27%, #ffe8ed 8%, #ef9cab 40%, #c95372); box-shadow: .67rem .18rem 0 -.07rem #eaa0ac, -.43rem .35rem 0 -.05rem #e98c9e, .2rem .58rem 0 -.02rem #e98c9e; }
+    .sprig i:nth-child(2) { height: 69%; transform: rotate(-34deg); }
+    .sprig i:nth-child(3) { height: 75%; transform: rotate(34deg); }
+    .world-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr); align-items: stretch; gap: .7rem; scroll-margin-top: 1rem; }
+    .thought-grid, .keepsake-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
+    .tile, .story-card, .postcard-card, .random {
+      border: 1px solid #e8abac;
+      border-radius: 1.28rem;
+      color: var(--berry);
+      box-shadow: 0 .19rem .24rem #9b375025, inset 0 0 0 1px #fffaf3ad;
+      background-color: var(--tile, #ffdadd);
+      background-image: linear-gradient(135deg, #fffaf38c, transparent 75%), repeating-linear-gradient(24deg, #e17d8f0d 0 1px, transparent 1px 5px);
     }
-    .tile-us .tile-icon { font-size: 3.75rem; }
-    .tile-us .tile-label { font-size: clamp(2rem, 5vw, 3.35rem); letter-spacing: -.05em; }
-    .tile-us small { color: #73324f; font-size: .85rem; }
-    .lilac { --tile: #f0e5ff; --edge: #d6bbee; --icon: #78438d; }
-    .blue { --tile: #e6efff; --edge: #beceed; --icon: #3d5995; }
-    .peach { --tile: #ffecdf; --edge: #efc3af; --icon: #963e44; }
-    .plum { --tile: #633956; --edge: #633956; --icon: #ffb8da; color: #fff6fc; }
+    .tile, .story-card, .postcard-card { transition: transform .17s ease, box-shadow .17s ease; }
+    .tile:hover, .story-card:hover, .postcard-card:hover { transform: translateY(-2px); box-shadow: 0 .35rem .6rem #9b375037, inset 0 0 0 1px #fff8f1d4; }
+    .tile { display: grid; justify-items: center; align-content: center; gap: .35rem; min-height: 7.25rem; min-width: 0; padding: .65rem .3rem; }
+    .tile-label { color: inherit; font: 700 clamp(.9rem, 1.55vw, 1.15rem)/1.08 var(--serif); text-wrap: balance; }
+    .tile.lilac { --tile: #edddf7; border-color: #dac2e4; }
+    .tile.blue { --tile: #dae5f5; border-color: #bfcbdf; }
+    .tile.peach { --tile: #ffdfcc; border-color: #edbba8; }
+    .tile.plaid { background-image: repeating-linear-gradient(0deg, #df7c9418 0 7px, transparent 7px 15px), repeating-linear-gradient(90deg, #df7c9418 0 7px, transparent 7px 15px); }
+    .story-card { display: grid; position: relative; isolation: isolate; place-content: center; justify-items: center; gap: .6rem; min-height: 15.15rem; min-width: 0; padding: 1.5rem .85rem 1.05rem; background-color: #f9b9cb; border-color: #e79cb0; border-radius: 2rem; }
+    .story-card::before { content: ''; position: absolute; z-index: -1; inset: .5rem; border: 1px dashed #c7587c80; border-radius: 1.55rem; }
+    .story-heart { font: 2.4rem/.95 var(--serif); color: #b12d5d; }
+    .story-title { font: italic 700 clamp(2.7rem, 5.4vw, 4.4rem)/.92 var(--serif); letter-spacing: -.07em; }
+    .story-caption { padding: .28rem .85rem; background: #ffecda; color: #77263f; transform: rotate(-2deg); box-shadow: 0 2px 3px #9b375029; font: italic 1.06rem/1.12 var(--serif); }
+    .story-cta { margin-top: .25rem; padding: .53rem 1.3rem; color: #fffaf7; background: linear-gradient(#b74e6c, #8a2648); border: 1px solid #fff0ea; border-radius: 2rem; box-shadow: 0 2px 3px #7c214e56, inset 0 0 0 1px #a94264; font: italic 700 1.1rem/1.2 var(--serif); }
+    .story-ribbon { position: absolute; top: .25rem; left: .3rem; width: 6.3rem; height: 5rem; transform: rotate(-27deg); }
+    .story-ribbon .bow { top: .65rem; right: 50%; transform: translateX(50%) scale(1.2); }
+    .story-ribbon .ribbon-tail { height: 6rem; width: 1.35rem; }
+    .story-ribbon .ribbon-tail:first-child { transform: rotate(49deg); }
+    .story-charm { position: absolute; top: 3.3rem; left: 2.15rem; z-index: 1; display: grid; place-items: center; width: 1.85rem; height: 1.85rem; border: 1px solid #d99a87; border-radius: 48% 48% 53% 53%; color: #a92255; background: #ffead7; box-shadow: 0 .2rem .3rem #a0486f40; font: 1.15rem/1 var(--serif); }
+    .story-doodle { position: absolute; right: .82rem; bottom: .8rem; color: #c4537a; font: 2.1rem/1 var(--serif); transform: rotate(-15deg); }
     .cat { position: relative; display: inline-block; width: 1.85rem; height: 1.25rem; margin-top: .35rem; border: 2px solid #89355d; border-radius: 48%; background: radial-gradient(circle at 30% 58%, #89355d 1px, transparent 1.5px), radial-gradient(circle at 70% 58%, #89355d 1px, transparent 1.5px), #fff8fc; }
     .cat::before, .cat::after { content: ''; position: absolute; top: -.37rem; width: .55rem; height: .57rem; background: #89355d; border-radius: 75% 24% 0 0; }
     .cat::before { left: -.02rem; transform: rotate(-19deg); }
     .cat::after { right: -.05rem; transform: rotate(18deg); background: #cf477e; }
-    .random { display: grid; justify-items: center; gap: .75rem; margin-top: 1.25rem; padding: 1.1rem; border: 1px dashed #d78dab; border-radius: 1.45rem; background: #fff8fbbd; text-align: center; }
-    .random .pill { background: #fffafd; color: var(--rose); }
-    .random .pill:hover { background: #ffe0ee; }
-    .random p { min-height: 1.55em; color: var(--muted); }
+    .art { position: relative; isolation: isolate; display: grid; place-items: center; width: 1.45em; height: 1.05em; color: #d6587b; font: 2.6rem/1 var(--serif); }
+    .art::before, .art::after { position: absolute; }
+    .art-kitty .cat { transform: scale(1.3); }
+    .art-kitty .bow { top: -.24rem; right: -.33rem; transform: translate(50%, -50%) rotate(17deg) scale(.23); }
+    .art-heart { color: #d45b7e; text-shadow: 0 .05em #b3496a, -.035em -.055em #ffeef0, .045em .095em .13em #a9315554; }
+    .art-hair::before { content: ''; left: .26em; right: .22em; bottom: .19em; height: .39em; border-top: .14em solid #de759c; border-radius: .16em; transform: rotate(-12deg); background: repeating-linear-gradient(90deg, #ec90af 0 .08em, transparent .08em .15em); }
+    .art-hair .bow { top: 32%; right: 49%; transform: translate(50%, -50%) rotate(-12deg) scale(.61); }
+    .art-music::before { content: ''; width: .93em; height: .9em; top: .02em; border: .105em solid #d36b8d; border-bottom-color: transparent; border-radius: 55% 55% 35% 35%; box-shadow: inset 0 .06em #ffbfcf; }
+    .art-music::after { content: ''; width: .25em; height: .4em; bottom: .12em; left: .24em; border: 1px solid #c45a7d; border-radius: .12em; background: #f493b3; box-shadow: .71em .02em #f493b3, .71em .02em 0 1px #c45a7d; }
+    .art-travel { transform: rotate(-18deg); color: #c35e83; text-shadow: .04em .06em #fffcf7; }
+    .art-travel::after { content: ''; z-index: -1; width: 1.1em; height: .3em; bottom: .12em; left: -.05em; border-bottom: .04em dashed #d26484; border-radius: 0 0 55% 45%; }
+    .art-cake::before { content: ''; bottom: .07em; width: 1.02em; height: .56em; border: 1px solid #d5937a; border-radius: 46% 45% 14% 14%; background: linear-gradient(#fff7e9 0 35%, #ef9f9c 35% 55%, #ffdc9f 55% 78%, #efaf88 78%); box-shadow: 0 .075em .1em #b052672b; }
+    .art-cake::after { content: ''; top: .075em; width: .28em; height: .36em; background: radial-gradient(circle at 40% 35%, #ffded0 0 .025em, transparent .03em), linear-gradient(140deg, #ed7c85, #c83359); border-radius: 62% 52% 64% 20%; transform: rotate(30deg); }
+    .art-candle::before { content: '♡'; bottom: .07em; display: grid; place-items: center; width: 1.08em; height: .94em; border: 1px solid #cf8b8c; border-radius: 16% 16% 28% 28%; background: linear-gradient(90deg, #f4bbb7, #fff3e4 42%, #efa6ac); font-size: .65em; box-shadow: 0 .08em .1em #b052672b; }
+    .art-candle::after { content: ''; top: .03em; width: .17em; height: .32em; border-radius: 75% 15% 70% 48%; background: linear-gradient(30deg, #e37a5c, #ffe598 65%); transform: rotate(-23deg); }
+    .art-purse { color: #aa6743; justify-items: end; align-items: end; }
+    .art-purse::before { content: ''; width: 1.05em; height: .68em; bottom: .13em; left: .12em; border: .045em solid #ca7488; border-radius: 35% 35% 20% 20%; background: repeating-linear-gradient(45deg, #f49eb1 0 .16em, #ffc3cc .16em .2em), #f49eb1; box-shadow: inset 0 .07em #fde7dc; }
+    .art-purse::after { content: ''; left: .48em; top: .035em; width: .3em; height: .21em; border: .045em solid #cf985d; border-radius: 48%; }
+    .art-purse i { z-index: 1; width: .38em; height: .2em; margin-bottom: .08em; border: 1px solid #bc853f; border-radius: 50%; background: #ffcf78; box-shadow: 0 -.1em #ffe1a1; }
+    .art-calendar::before { content: '♡'; display: grid; place-items: center; width: 1.35em; height: 1.02em; bottom: .07em; border: 1px solid #d17b8e; border-radius: .1em; background: linear-gradient(#e99aab 0 24%, #fff0e3 24%); box-shadow: .04em .09em #bf5e7d48; transform: rotate(-7deg); font-size: .7em; }
+    .art-calendar::after { content: ''; top: .04em; left: .43em; width: .08em; height: .23em; border-radius: 1em; background: #a53b62; box-shadow: .27em -.03em #a53b62, .54em -.06em #a53b62; }
+    .art-letter::before { content: ''; width: 1.15em; height: .73em; border: 1px solid #d07b92; border-radius: .1em; background: linear-gradient(31deg, #ffc7c6 47%, #d98d9e 48%, transparent 51%) left bottom / 50% 100% no-repeat, linear-gradient(-31deg, #ffc7c6 47%, #d98d9e 48%, #ffe9db 51%) right bottom / 50% 100% no-repeat; transform: rotate(-8deg); box-shadow: .02em .08em .08em #b0526733; }
+    .art-letter::after { content: '♥'; color: #c0466f; padding-top: .26em; font-size: .57em; }
+    .art-jar::before { content: '♡'; display: grid; place-items: center; width: 1.15em; height: 1.05em; bottom: .025em; border: 1px solid #d98794; border-radius: 27% 27% 39% 39%; color: #ad3763; background: linear-gradient(90deg, #fff2e0, #ffc2b8 56%, #f18e9e); font-size: .72em; }
+    .art-jar::after { content: ''; width: .65em; height: .2em; top: .045em; border: 1px solid #bd637b; border-radius: .08em; background: repeating-linear-gradient(90deg, #d88496 0 .045em, #f9b6bd .045em .09em); }
+    .art-wheel::before { content: '♡'; display: grid; place-items: center; width: 1em; height: 1em; border: .055em solid #b94b72; border-radius: 50%; color: #9d345b; background: radial-gradient(circle, #fff3e3 0 22%, transparent 23%), repeating-conic-gradient(from 0deg, #efa0b4 0 42deg, #fff3e3 42deg 46deg, #ffc5ca 46deg 86deg, #fff3e3 86deg 90deg); box-shadow: 0 .055em #b9486d; }
+    .art-wheel::after { content: ''; top: -.02em; width: .23em; height: .22em; background: #b94971; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .keepsakes { margin-top: 1.35rem; }
+    .keepsake-heading { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: 0 0 .85rem; text-align: center; font: italic 700 clamp(1.65rem, 3vw, 2.35rem)/1.1 var(--serif); }
+    .keepsake-heading::before, .keepsake-heading::after { content: ''; flex: 1; height: 1px; background: var(--paper-line); }
+    .keepsake-heading span { color: #a8325a; font-weight: 400; }
+    .keepsake-grid .tile { min-height: 7.05rem; }
+    .world-bottom { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: .85rem; margin-top: 1.2rem; }
+    .postcard-card, .random { --tile: #fff2e6; min-width: 0; min-height: 8.2rem; }
+    .postcard-card { display: grid; grid-template-columns: minmax(5rem, 37%) minmax(0, 1fr); align-items: center; gap: 1rem; padding: .75rem .95rem; text-align: left; }
+    .polaroid { position: relative; display: block; width: 100%; padding: .32rem .32rem .6rem; border: 1px solid #e9c8bc; border-radius: .18rem; background: #fff8ec; box-shadow: .08rem .15rem .45rem #a65d6b43; transform: rotate(-6deg); }
+    .polaroid::before { content: ''; position: absolute; z-index: 1; left: 28%; top: -.25rem; width: 42%; height: .57rem; background: #edacbdc9; transform: rotate(2deg); }
+    .polaroid::after { content: '♡'; position: absolute; right: .39rem; bottom: .05rem; font: .7rem/.8 var(--serif); color: #9d345b; }
+    .story-postcard { position: absolute; right: .85rem; top: 1.05rem; width: clamp(3rem, 6.2vw, 5.5rem); transform: rotate(12deg); }
+    .landscape { position: relative; display: block; overflow: hidden; isolation: isolate; aspect-ratio: 1.75; background: radial-gradient(circle at 72% 34%, #fff1c3 0 6%, transparent 7%), linear-gradient(#bd97c6, #f9b5b8 41%, #fcd2b0 55%, #759cc6 56%, #abbada 85%, #d0c7d6); }
+    .landscape::before { content: ''; position: absolute; z-index: -1; inset: 25% 0 10%; background: linear-gradient(154deg, #715786, #bf899d); clip-path: polygon(0 15%, 18% 33%, 32% 22%, 49% 44%, 58% 45%, 100% 70%, 100% 76%, 64% 64%, 22% 90%, 0 100%); }
+    .landscape::after { content: ''; position: absolute; z-index: -1; inset: 23% 31% 0 0; background: linear-gradient(140deg, #73547d 35%, #ad7a87 70%, #e4ac9f); clip-path: polygon(0 0, 22% 25%, 36% 20%, 46% 41%, 100% 100%, 0 100%); }
+    .landscape i { position: absolute; left: var(--left); top: var(--top); width: 13%; height: 25%; background: repeating-linear-gradient(90deg, #ba7c761f 0 1px, transparent 1px 3px), #ffe1ae; border-radius: 11% 11% 0 0; box-shadow: 1px 1px #a465756f; }
+    .landscape i::before { content: ''; position: absolute; inset: -27% -8% auto; height: 34%; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: #aa596f; }
+    .landscape i::after { content: ''; position: absolute; inset: 23% 25% 32%; background: repeating-linear-gradient(90deg, #866a81 0 28%, transparent 28% 55%); }
+    .postcard-copy { min-width: 0; }
+    .postcard-copy strong, .random h2 { display: block; color: inherit; font: italic 700 clamp(1.2rem, 2.05vw, 1.65rem)/1.12 var(--serif); }
+    .flight-path { position: relative; display: block; width: min(95%, 14rem); height: 1.8rem; border-bottom: 1px dashed #d4758a; border-radius: 50%; color: #ad3e66; font: 1.62rem/1 var(--serif); text-align: right; transform: rotate(-5deg); }
+    .random { position: relative; display: grid; align-content: center; justify-items: start; gap: .36rem; padding: .85rem 1.45rem; }
+    .random h2 { width: fit-content; padding: .16rem .55rem; background: #f8dacf; transform: rotate(-3deg); }
+    .random p { color: #77283f; font: italic clamp(1rem, 1.9vw, 1.27rem)/1.3 var(--serif); }
+    .thought-shuffle { padding: .3rem .1rem; border: 0; background: transparent; color: #8b1f49; font: 700 .83rem/1.2 'Trebuchet MS', system-ui, sans-serif; text-decoration: underline; text-underline-offset: .22em; }
+    .thought-shuffle:hover { color: #ae3360; }
+    .random-flower { position: absolute; right: .42rem; bottom: .28rem; color: #c65377; text-shadow: 1px 2px #fff9ef; font: 2rem/1 var(--serif); transform: rotate(16deg); }
+    .note-action { margin-left: .5rem; }
     dialog { width: min(29rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: clamp(1.5rem, 5vw, 2.5rem); border: 1px solid var(--line); border-radius: 1.6rem; color: var(--ink); background: var(--paper); box-shadow: 0 1.5rem 4rem #50243d38; }
     dialog[open] { animation: reveal .22s ease-out both; }
     dialog::backdrop { background: #50243d72; }
@@ -336,19 +417,67 @@
       .gate-controls { gap: .6rem; }
       .unlock { flex-basis: 4.85rem; height: 3.9rem; }
       .error { min-height: 1.5em; }
-      .thought-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
-      .tile { min-height: 6.5rem; }
-      .tile-us { grid-area: 1 / 1 / 2 / 3; min-height: 12.25rem; }
+    }
+    @media (max-width: 50rem) {
+      .home-open .shell { width: min(35rem, calc(100% - .95rem)); }
+      .home-open main { padding: .48rem 0; }
+      .world-header { min-height: 3.15rem; justify-content: space-between; padding: .4rem .75rem; }
+      .world-brand { font-size: 1.16rem; }
+      .privacy { display: none; }
+      .menu-toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: transparent; color: #9d2049; font-size: 1.4rem; }
+      .world-nav { display: none; position: absolute; z-index: 2; top: calc(100% + .15rem); right: .55rem; padding: .4rem .6rem; border: 1px solid #e2a6ad; border-radius: .8rem; background: #fff2e8; box-shadow: 0 .4rem 1rem #9b37502f; }
+      .menu-toggle[aria-expanded="true"] + .world-nav { display: grid; gap: .1rem; }
+      .world-nav a, .world-nav button { min-height: 2.75rem; display: flex; align-items: center; text-align: left; }
+      .world-content { padding: 0 .7rem .9rem; }
+      .world-hero { gap: .4rem; padding: 2.65rem .5rem .95rem; }
+      .world-hero h1 { max-width: 19ch; font-size: clamp(1.78rem, 7.4vw, 2.65rem); letter-spacing: -.048em; }
+      .world-hero p { max-width: 35ch; font-size: .94rem; }
+      .hero-bow { top: .48rem; transform: translateX(50%) rotate(-4deg) scale(.85); }
+      .hero-heart { right: 6%; top: 47%; font-size: 1.45rem; }
+      .sprig { left: auto; right: 1.4rem; top: .85rem; transform: scale(.54) rotate(-42deg); transform-origin: right top; }
+      .world-grid { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+      .thought-grid, .keepsake-grid { gap: .45rem; }
+      .thought-grid .tile { min-height: clamp(4.9rem, 20vw, 6.25rem); gap: .2rem; border-radius: .85rem; padding: .32rem .14rem; }
+      .tile-label { font-size: clamp(.72rem, 3.25vw, .98rem); }
+      .art { font-size: 1.82rem; }
+      .art-hair .bow { transform: translate(50%, -50%) rotate(-12deg) scale(.43); }
+      .art-kitty .cat { transform: scale(.94); }
+      .story-card { min-height: 10.55rem; gap: .33rem; padding: .78rem .5rem; border-radius: 1.35rem; }
+      .story-card::before { inset: .36rem; border-radius: 1.04rem; }
+      .story-heart { font-size: 1.65rem; }
+      .story-title { font-size: 2.65rem; }
+      .story-caption { font-size: .84rem; }
+      .story-cta { margin-top: .26rem; padding: .38rem 1.05rem; font-size: .94rem; }
+      .story-ribbon { top: -.7rem; left: -.85rem; scale: .68; }
+      .story-ribbon .ribbon-tail { height: 4.7rem; }
+      .story-postcard { width: 3.25rem; top: .75rem; right: .64rem; }
+      .story-doodle { right: .54rem; bottom: .6rem; font-size: 1.55rem; }
+      .keepsakes { margin-top: .92rem; }
+      .keepsake-heading { gap: .37rem; margin-bottom: .65rem; font-size: clamp(1.32rem, 5vw, 1.8rem); }
+      .keepsake-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .keepsake-grid .tile { grid-template-columns: 2.55rem minmax(0, 1fr); justify-items: start; align-items: center; gap: .36rem; min-height: 3.15rem; padding: .3rem .45rem; border-radius: .77rem; text-align: left; }
+      .keepsake-grid .tile-label { font-size: clamp(.82rem, 3.6vw, 1.03rem); }
+      .world-bottom { grid-template-columns: minmax(0, 1fr); gap: .65rem; margin-top: .9rem; }
+      .postcard-card, .random { min-height: 5.8rem; border-radius: .95rem; }
+      .postcard-card { grid-template-columns: minmax(0, 35%) minmax(0, 1fr); gap: .75rem; padding: .63rem .7rem; }
+      .postcard-copy strong { font-size: 1.12rem; }
+      .random { padding: .65rem .8rem; }
+      .random p { padding-right: .65rem; }
+      .random-flower { top: .4rem; bottom: auto; right: .5rem; font-size: 1.48rem; }
+      .dock { position: sticky; z-index: 1; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .2rem; padding: .4rem .5rem calc(.4rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid #e8b1b4; border-radius: .9rem .9rem 1.6rem 1.6rem; background: #fff1eaf5; box-shadow: 0 -.22rem .65rem #9b37501a; }
+      .dock a, .dock button { display: grid; place-items: center; align-content: center; gap: .23rem; min-height: 2.75rem; border-radius: .64rem; font-size: .77rem; white-space: nowrap; }
+      .dock .nav-icon { margin: 0; font-size: 1.6rem; }
+      .dock [aria-current="page"] { background: #facbd2; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .tile:hover { transform: none; }
+      .tile:hover, .story-card:hover, .postcard-card:hover { transform: none; }
     }
   </style>
 </head>
 <body>
   <div class="shell">
-    <header class="masthead">
+    <header class="masthead" id="locked-header">
       <span class="wordmark"><span aria-hidden="true">♡</span> The little pink diary</span>
       <span>For your eyes only</span>
     </header>
@@ -377,46 +506,92 @@
             <p class="error" id="gate-error" role="status" aria-atomic="true"></p>
           </form>
         </div>
-        <div class="diary-copy" id="welcome" hidden>
-          <p class="eyebrow">The diary is open</p>
-          <h2 class="intro-title" id="welcome-title" tabindex="-1">Hi, <em>my love.</em></h2>
-          <p class="summary">I drew a little map of the things that make you, you. I may have given us the biggest room.</p>
-          <button class="pill" id="open-map" type="button">Click here to see what your mind looks like</button>
-        </div>
       </section>
 
-      <section class="map" id="mind" aria-labelledby="mind-title" hidden>
-        <div class="map-heading">
-          <p class="eyebrow">Inside the little pink diary</p>
-          <h2 id="mind-title" tabindex="-1">What your mind looks like</h2>
-          <p>Pick a thought to open a little note.</p>
+      <section class="world" id="home" aria-labelledby="home-title" hidden>
+        <header class="world-header">
+          <a class="world-brand" href="#home"><span aria-hidden="true">♡</span> The little pink diary</a>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Diary menu" aria-expanded="false" aria-controls="world-nav"><span aria-hidden="true">☰</span></button>
+          <nav class="world-nav" id="world-nav" aria-label="Diary menu">
+            <a href="#her-world"><span class="nav-icon" aria-hidden="true">✿</span>Her world</a>
+            <button type="button" data-note="us"><span class="nav-icon" aria-hidden="true">♡</span>Our story</button>
+            <button type="button" data-note="letter"><span class="nav-icon" aria-hidden="true">✉</span>Love notes</button>
+          </nav>
+          <span class="privacy"><span aria-hidden="true">♡</span> For your eyes only</span>
+        </header>
+
+        <div class="world-content">
+          <div class="world-hero">
+            <span class="sprig" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="bow hero-bow" aria-hidden="true"><span class="ribbon-tail"></span><span class="ribbon-tail"></span><i></i></span>
+            <span class="hero-heart" aria-hidden="true">♡</span>
+            <h1 id="home-title" tabindex="-1">A little world made just for you</h1>
+            <p>Hi, my love. Pick a corner of your mind to explore. I saved the biggest one for us.</p>
+          </div>
+
+          <div class="world-grid" id="her-world" tabindex="-1" role="region" aria-label="What your mind looks like">
+            <button class="story-card" type="button" data-note="us">
+              <span class="story-ribbon" aria-hidden="true"><span class="ribbon-tail"></span><span class="ribbon-tail"></span><span class="bow"><i></i></span><span class="story-charm">♥</span></span>
+              <span class="polaroid story-postcard" aria-hidden="true"><span class="landscape"></span></span>
+              <span class="story-doodle" aria-hidden="true">♡</span>
+              <span class="story-heart" aria-hidden="true">♥</span>
+              <span class="story-title">You &amp; me</span>
+              <span class="story-caption">Five years together</span>
+              <span class="story-cta">Open our story</span>
+            </button>
+            <div class="thought-grid">
+              <button class="tile" type="button" data-note="kitty"><span class="art art-kitty" aria-hidden="true"><span class="cat"><span class="bow"><i></i></span></span></span><span class="tile-label">Hello Kitty</span></button>
+              <button class="tile" type="button" data-note="pink"><span class="art art-heart" aria-hidden="true">♥</span><span class="tile-label">Pink things</span></button>
+              <button class="tile lilac" type="button" data-note="hair"><span class="art art-hair" aria-hidden="true"><span class="bow"><i></i></span></span><span class="tile-label">Hair dreams</span></button>
+              <button class="tile lilac" type="button" data-note="music"><span class="art art-music" aria-hidden="true"></span><span class="tile-label">Her soundtrack</span></button>
+              <button class="tile blue" type="button" data-note="travel"><span class="art art-travel" aria-hidden="true">✈︎</span><span class="tile-label">Dream trips</span></button>
+              <button class="tile peach" type="button" data-note="food"><span class="art art-cake" aria-hidden="true"></span><span class="tile-label">Sweet treats</span></button>
+              <button class="tile lilac" type="button" data-note="care"><span class="art art-candle" aria-hidden="true"></span><span class="tile-label">Self-care</span></button>
+              <button class="tile lilac" type="button" data-note="money"><span class="art art-purse" aria-hidden="true"><i></i></span><span class="tile-label">Little luxuries</span></button>
+            </div>
+          </div>
+
+          <section class="keepsakes" aria-labelledby="keepsake-title">
+            <h2 class="keepsake-heading" id="keepsake-title"><span aria-hidden="true">♡</span>Little things for us<span aria-hidden="true">♡</span></h2>
+            <div class="keepsake-grid">
+              <button class="tile plaid" type="button" data-note="timeline"><span class="art art-calendar" aria-hidden="true"></span><span class="tile-label">Our 5-year timeline</span></button>
+              <button class="tile lilac" type="button" data-note="letter"><span class="art art-letter" aria-hidden="true"></span><span class="tile-label">Open when…</span></button>
+              <button class="tile peach" type="button" data-note="memory"><span class="art art-jar" aria-hidden="true"></span><span class="tile-label">Memory jar</span></button>
+              <button class="tile" type="button" data-note="date"><span class="art art-wheel" aria-hidden="true"></span><span class="tile-label">Spin for a date</span></button>
+            </div>
+          </section>
+
+          <div class="world-bottom">
+            <button class="postcard-card" type="button" data-note="destination">
+              <span class="polaroid" aria-hidden="true"><span class="landscape"><i style="--left: 1%; --top: 46%"></i><i style="--left: 10%; --top: 58%"></i><i style="--left: 23%; --top: 70%"></i><i style="--left: 1%; --top: 76%"></i><i style="--left: 33%; --top: 84%"></i></span></span>
+              <span class="postcard-copy"><strong><span aria-hidden="true">♧</span> Dream destination</strong><span class="flight-path" aria-hidden="true">✈︎</span></span>
+            </button>
+            <section class="random" aria-labelledby="thought-heading">
+              <h2 id="thought-heading"><span aria-hidden="true">♡</span> Today’s thought</h2>
+              <p id="random-thought" role="status" aria-atomic="true">You make ordinary days feel special.</p>
+              <button class="thought-shuffle" id="random-button" type="button">Show me another thought</button>
+              <span class="random-flower" aria-hidden="true">✿</span>
+            </section>
+          </div>
         </div>
-        <div class="thought-grid">
-          <button class="tile tile-us" type="button" data-note="us"><span class="tile-icon" aria-hidden="true">♥</span><span class="tile-label">You &amp; me</span><small>Five years together</small></button>
-          <button class="tile" type="button" data-note="kitty"><span class="cat" aria-hidden="true"></span><span class="tile-label">Hello Kitty</span></button>
-          <button class="tile" type="button" data-note="pink"><span class="tile-icon" aria-hidden="true">✿</span><span class="tile-label">Pink</span></button>
-          <button class="tile lilac" type="button" data-note="hair"><span class="tile-icon" aria-hidden="true">✧</span><span class="tile-label">Hair experiments</span></button>
-          <button class="tile plum" type="button" data-note="music"><span class="tile-icon" aria-hidden="true">♫</span><span class="tile-label">Music</span></button>
-          <button class="tile blue" type="button" data-note="travel"><span class="tile-icon" aria-hidden="true">✈</span><span class="tile-label">Travel</span></button>
-          <button class="tile peach" type="button" data-note="food"><span class="tile-icon" aria-hidden="true">♡</span><span class="tile-label">Food</span></button>
-          <button class="tile lilac" type="button" data-note="care"><span class="tile-icon" aria-hidden="true">✦</span><span class="tile-label">Self-care</span></button>
-          <button class="tile blue" type="button" data-note="money"><span class="tile-icon" aria-hidden="true">$</span><span class="tile-label">Money</span></button>
-        </div>
-        <div class="random">
-          <button class="pill" id="random-button" type="button">Show me another thought <span aria-hidden="true">✦</span></button>
-          <p id="random-thought" role="status" aria-atomic="true">There’s always another little thought floating around.</p>
-        </div>
+
+        <nav class="dock" aria-label="Quick diary navigation">
+          <a href="#home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Home</a>
+          <a href="#her-world"><span class="nav-icon" aria-hidden="true">✿</span>Her world</a>
+          <button type="button" data-note="us"><span class="nav-icon" aria-hidden="true">♡</span>Our story</button>
+          <button type="button" data-note="letter"><span class="nav-icon" aria-hidden="true">✉</span>Notes</button>
+        </nav>
       </section>
     </main>
-    <footer class="footer">Made with love and a completely reasonable amount of pink. <span aria-hidden="true">♡</span></footer>
+    <footer class="footer" id="locked-footer">Made with love and a completely reasonable amount of pink. <span aria-hidden="true">♡</span></footer>
   </div>
 
   <dialog id="note" aria-labelledby="note-title" aria-describedby="note-copy note-detail">
     <span class="note-icon" id="note-icon" aria-hidden="true"></span>
     <h3 id="note-title"></h3>
     <p id="note-copy"></p>
-    <p class="note-detail" id="note-detail" hidden></p>
-    <form method="dialog"><button class="pill" type="submit" autofocus>Close note</button></form>
+    <p class="note-detail" id="note-detail" role="status" hidden></p>
+    <form method="dialog"><button class="pill" type="submit" autofocus>Close note</button><button class="pill note-action" id="pick-date" type="button" hidden>Spin for another date</button></form>
   </dialog>
   <div class="gift-wrap" id="gift-wrap" aria-hidden="true" hidden>
     <div class="gift-paper gift-paper-left"></div>
@@ -477,6 +652,28 @@
       money: {
         icon: '$', title: 'The tiny treasury',
         copy: 'You love money. So do I. It’s nice to have a little extra for snacks, a trip, or something with a bow that we will both agree was essential.'
+      },
+      timeline: {
+        icon: '♡', title: 'Our 5-year timeline',
+        copy: 'From getting to know you to knowing exactly whose fries I’m risking my life for. Five years later, you’re still the person I want beside me for whatever happens next.',
+        detail: 'Tell me which moment from our first year you would go back and relive.'
+      },
+      letter: {
+        icon: '✉', title: 'Open when you miss me',
+        copy: 'Hi, my love. Imagine I’m right next to you, pulling you in for a hug and asking you to tell me the whole story, including the part you almost skipped. I’d listen to every word.',
+        detail: 'I love you. I’m probably missing you too.'
+      },
+      memory: {
+        icon: '♡', title: 'Memory jar',
+        copy: 'Think of a tiny moment with us that still makes you laugh. Save it for the next time we see each other. I’ll bring one too.'
+      },
+      date: {
+        icon: '♥', title: 'Spin for a date',
+        copy: 'Take the first idea the wheel gives us, or keep spinning until we both say yes.'
+      },
+      destination: {
+        icon: '✈︎', title: 'Dream destination',
+        copy: 'Somewhere with little streets to get lost in, a place to watch the sun go down, and dessert worth going back for twice. You pick the city. I’ll sit next to you on the plane.'
       }
     };
     const thoughts = [
@@ -490,6 +687,13 @@
       'Thinking about clean pajamas with the seriousness they deserve.',
       'I would look adorable with a slightly larger bank balance.'
     ];
+    const dateIdeas = [
+      'Pick a new bakery and order one thing each to share.',
+      'Take a sunset walk and make each other a three-song playlist.',
+      'Put on clean pajamas, pick a movie, and make an unreasonable amount of popcorn.',
+      'Find a pink drink and plan a trip over it.',
+      'Go out for fries and settle who gets the last one with rock-paper-scissors.'
+    ];
 
     const byId = (id) => document.getElementById(id);
     const diary = byId('diary');
@@ -498,12 +702,17 @@
     const pinSlots = byId('pin-slots');
     const digits = [...pinSlots.children];
     const gateError = byId('gate-error');
-    const mind = byId('mind');
+    const world = byId('home');
+    const menuToggle = byId('menu-toggle');
+    const worldNav = byId('world-nav');
     const note = byId('note');
+    const noteDetail = byId('note-detail');
+    const pickDate = byId('pick-date');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let noteOpener;
     let thoughtQueue = [];
     let previousThought;
+    let previousDate;
 
     function renderPin() {
       const { value, selectionStart, selectionEnd } = passcode;
@@ -520,7 +729,6 @@
     async function unwrapDiary() {
       const gate = byId('gate');
       const gift = byId('gift-wrap');
-      const welcome = byId('welcome');
       passcode.readOnly = true;
       gate.inert = true;
       gift.hidden = motion.matches;
@@ -530,14 +738,18 @@
       const wrapping = animations.find((animation) => animation.animationName === 'wrap-in');
       if (wrapping) await Promise.allSettled([wrapping.finished]);
 
-      gate.hidden = true;
+      diary.hidden = true;
+      byId('locked-header').hidden = true;
+      byId('locked-footer').hidden = true;
       passcode.value = '';
-      welcome.inert = true;
-      welcome.hidden = false;
+      world.inert = true;
+      world.hidden = false;
+      document.body.classList.add('home-open');
+      window.scrollTo(0, 0);
       await finished;
       gift.hidden = true;
-      welcome.inert = false;
-      byId('welcome-title').focus();
+      world.inert = false;
+      byId('home-title').focus({ preventScroll: true });
     }
 
     gateForm.addEventListener('submit', (event) => {
@@ -577,27 +789,52 @@
     passcode.addEventListener('select', renderPin);
     passcode.addEventListener('keyup', renderPin);
 
-    byId('open-map').addEventListener('click', () => {
-      diary.hidden = true;
-      mind.hidden = false;
-      mind.classList.add('reveal');
-      byId('mind-title').focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+    menuToggle.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', String(menuToggle.getAttribute('aria-expanded') !== 'true'));
     });
 
-    document.querySelector('.thought-grid').addEventListener('click', (event) => {
-      const tile = event.target.closest('[data-note]');
-      if (!tile) return;
-      const entry = notes[tile.dataset.note];
-      const detail = byId('note-detail');
+    world.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.focus();
+      }
+    });
+
+    function showDateIdea() {
+      const availableDates = dateIdeas.filter((idea) => idea !== previousDate);
+      previousDate = availableDates[Math.floor(Math.random() * availableDates.length)];
+      noteDetail.textContent = previousDate;
+    }
+
+    world.addEventListener('click', (event) => {
+      if (menuToggle.contains(event.target)) return;
+      const fromMenu = menuToggle.getAttribute('aria-expanded') === 'true' && worldNav.contains(event.target);
+      menuToggle.setAttribute('aria-expanded', 'false');
+      const anchor = event.target.closest('a[href^="#"]');
+      if (anchor) {
+        event.preventDefault();
+        const target = anchor.hash === '#home' ? byId('home-title') : byId('her-world');
+        target.focus({ preventScroll: true });
+        if (anchor.hash === '#home') window.scrollTo(0, 0);
+        else target.scrollIntoView({ block: 'start' });
+        return;
+      }
+
+      const trigger = event.target.closest('[data-note]');
+      if (!trigger) return;
+      const entry = notes[trigger.dataset.note];
+      const isDate = trigger.dataset.note === 'date';
       byId('note-icon').textContent = entry.icon;
       byId('note-title').textContent = entry.title;
       byId('note-copy').textContent = entry.copy;
-      detail.textContent = entry.detail || '';
-      detail.hidden = !entry.detail;
-      noteOpener = tile;
+      noteDetail.textContent = entry.detail || '';
+      noteDetail.hidden = !entry.detail && !isDate;
+      pickDate.hidden = !isDate;
+      if (isDate) showDateIdea();
+      noteOpener = fromMenu ? menuToggle : trigger;
       note.showModal();
     });
+    pickDate.addEventListener('click', showDateIdea);
     note.addEventListener('close', () => noteOpener?.focus());
 
     byId('random-button').addEventListener('click', () => {
